@@ -1,0 +1,33 @@
+---
+name: quickmark-server
+description: Language Server Protocol implementation for QuickMark Markdown linter
+homepage: https://github.com/ekropotin/quickmark
+licenses:
+  - MIT
+languages:
+  - Markdown
+categories:
+  - LSP
+  - Linter
+
+source:
+  id: pkg:github/ekropotin/quickmark@quickmark-server%40{{ version }}
+  asset:
+    - target: darwin_arm64
+      file: quickmark-server-aarch64-apple-darwin.tar.gz
+      bin: quickmark-server
+    - target: darwin_x64
+      file: quickmark-server-x86_64-apple-darwin.tar.gz
+      bin: quickmark-server
+    - target: linux_arm64
+      file: quickmark-server-aarch64-unknown-linux-gnu.tar.gz
+      bin: quickmark-server
+    - target: linux_x64
+      file: quickmark-server-x86_64-unknown-linux-gnu.tar.gz
+      bin: quickmark-server
+    - target: win_x64
+      file: quickmark-server-x86_64-pc-windows-msvc.tar.gz
+      bin: quickmark-server.exe
+
+bin:
+  quickmark-server: "{{ source.asset.bin }}"
